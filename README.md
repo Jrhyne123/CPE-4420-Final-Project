@@ -26,3 +26,7 @@ Compare two saved single-channel output images with:
 ## Performance reports
 
 The `*_cycles_instructions.txt` and `*_cache.txt` files contain Linux `perf stat` results for each implementation. The recorded benchmarks use four threads, 500 iterations, and five runs. The cycles/instructions and cache measurements were collected in separate runs. The reports also record temperature and throttling status before and after each benchmark.
+
+## Compiler reports
+
+`*report.txt` files contain information about compiler optimizations. The corresponding files for reference and no_barrier show vectorization misses for the computation loops. The reports for vectorized and combined show vectorization success.
