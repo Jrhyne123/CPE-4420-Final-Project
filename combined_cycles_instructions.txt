@@ -1,0 +1,45 @@
+Command: 
+{
+   vcgencmd measure_temp
+   vcgencmd get_throttled
+   perf stat -r 5 -e cycles:u,instructions:u -- ./combined --threads 4 --iterations 500 --input video.mp4 --no-display
+   vcgencmd measure_temp
+   vcgencmd get_throttled
+} >> combined_cycles_instructions.txt 2>&1
+temp=27.9'C
+throttled=0x80000
+Benchmark executable: ./combined
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./combined
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./combined
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./combined
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./combined
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+
+ Performance counter stats for './combined --threads 4 --iterations 500 --input video.mp4 --no-display' (5 runs):
+
+    85,072,060,649      cycles:u                                                                ( +-  0.18% )
+    22,081,899,851      instructions:u                   #    0.26  insn per cycle              ( +-  0.00% )
+
+           21.3674 +- 0.0268 seconds time elapsed  ( +-  0.13% )
+
+temp=42.9'C
+throttled=0x80000

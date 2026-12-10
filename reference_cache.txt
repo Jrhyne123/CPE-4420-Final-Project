@@ -1,0 +1,45 @@
+Command:
+{
+  vcgencmd measure_temp;    
+  vcgencmd get_throttled;    
+  perf stat -r 5 -e cache-references:u,cache-misses:u -- ./reference_implementation --threads 4 --iterations 500 --input video.mp4 --no-display;    
+  vcgencmd measure_temp; 
+  vcgencmd get_throttled;
+} >> reference_cache.txt 2>&1
+temp=28.4'C
+throttled=0x80000
+Benchmark executable: ./reference_implementation
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./reference_implementation
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./reference_implementation
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./reference_implementation
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+Benchmark executable: ./reference_implementation
+Configuration: 3840x2160, CV_8UC3 input, grayscale + Sobel, video frame 1000
+Worker threads: 4
+Iterations: 500
+Checksum: 11086249603267422638
+
+ Performance counter stats for './reference_implementation --threads 4 --iterations 500 --input video.mp4 --no-display' (5 runs):
+
+    65,776,144,567      cache-references:u                                                      ( +-  0.00% )
+       210,506,700      cache-misses:u                   #    0.32% of all cache refs           ( +-  0.25% )
+
+           35.3359 +- 0.0394 seconds time elapsed  ( +-  0.11% )
+
+temp=47.2'C
+throttled=0x80000
